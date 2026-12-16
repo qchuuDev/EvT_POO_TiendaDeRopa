@@ -1,0 +1,15 @@
+services:
+  oracle-free:
+    image: container-registry.oracle.com/database/free:latest-lite
+    container_name: oracle-free
+    ports:
+      - "1521:1521"
+    environment:
+      ORACLE_PWD: TuPassword123
+    volumes:
+      - oracle-data:/opt/oracle/oradata
+      - ./db/init:/opt/oracle/scripts/setup
+    restart: unless-stopped
+
+volumes:
+  oracle-data:
